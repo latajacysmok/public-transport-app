@@ -285,11 +285,13 @@ describe("Depot", () => {
       expect(busDepot1.vehicleCount).toBe(0);
       // Check if the vehicle count of the second depot is 2
       expect(busDepot2.vehicleCount).toBe(2);
-      // Check if the bus's depot is still assigned to the first depot
+      // Check if the first bus is still assigned to the second depot
       expect(bus1.depot).toBe(busDepot2);
-      // Check if the first bus's depot is still assigned to the second depot
+      // Check if the second bus is still assigned to the second depot
       expect(bus2.depot).toBe(busDepot2);
-      // Check if the secondbus's depot is still assigned to the second depot
-      expect(bus2.depot).toBe(busDepot2);
+
+      // Check if the vehicles info of the second depot contains both buses
+      expect(busDepot2.getVehiclesInfo()).toContain(bus1.getInfo());
+      expect(busDepot2.getVehiclesInfo()).toContain(bus2.getInfo());
     });
 });
