@@ -1,7 +1,6 @@
 import { Vehicle } from "./Vehicle";
 import { DepotInfo } from "./DepotInfo";
 
-
 export type OperationResult =
   | "success"
   | "already_exists"
@@ -13,7 +12,6 @@ export class Depot<T extends Vehicle> implements DepotInfo {
   private _name!: string;
   private _street!: string;
   private _vehicles: T[] = [];
-
 
   constructor(name: string, street: string) {
     this.name = name;
@@ -32,7 +30,6 @@ export class Depot<T extends Vehicle> implements DepotInfo {
 
     this._name = newName.trim();
   }
-
 
   get street(): string {
     return this._street;
@@ -59,11 +56,9 @@ export class Depot<T extends Vehicle> implements DepotInfo {
       return "already_exists";
     }
 
-
     if (vehicle.depot !== this) {
       return "belongs_to_another_depot";
     }
-
 
     this._vehicles.push(vehicle);
     return "success";
@@ -77,7 +72,6 @@ export class Depot<T extends Vehicle> implements DepotInfo {
     ) {
       return "not_found";
     }
-
 
     this._vehicles = this._vehicles.filter((v) => v !== vehicle);
 
@@ -103,7 +97,6 @@ export class Depot<T extends Vehicle> implements DepotInfo {
 
     const removalResult = this.removeVehicle(vehicle);
 
-
     if (removalResult !== "success") {
       return removalResult;
     }
@@ -113,7 +106,6 @@ export class Depot<T extends Vehicle> implements DepotInfo {
 
 
     const additionResult = newDepot.addVehicle(vehicle);
-
 
     if (additionResult !== "success") {
       vehicle.assignDepot(this);
@@ -130,6 +122,6 @@ export class Depot<T extends Vehicle> implements DepotInfo {
   }
 
   getInfo(): string {
-    return `Depot Name: ${this._name},\n Street: ${this._street},\n Vehicle Count: ${this.vehicleCount},\n Vehicles Info: [\n${this.getVehiclesInfo().join(",\n")}\n]`;
+    return `Depot Name: ${this.name},\n Street: ${this.street},\n Vehicle Count: ${this.vehicleCount},\n Vehicles Info: [\n${this.getVehiclesInfo().join(",\n")}\n]`;
   }
 }

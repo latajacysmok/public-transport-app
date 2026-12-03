@@ -37,6 +37,18 @@ export class Bus extends Vehicle {
   }
 
 
+  override set maxSpeed(newSpeedValue: number) {
+    if (newSpeedValue > 120) {
+      throw new Error("Maximum speed cannot exceed 120 km/h.");
+    }
+    super.maxSpeed = newSpeedValue;
+  }
+
+  override get maxSpeed() {
+    return super.maxSpeed;
+  }
+
+
   public override getInfo(): string {
     return super.getInfo() + `\nFuel consumption: ${this.fuelConsumption}`;
   }
